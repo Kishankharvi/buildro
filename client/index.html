@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Buildro - Base Building Strategy Game</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== LOGIN SCREEN ===== -->
+  <div id="login-screen">
+    <div class="login-box">
+      <h1>Build<span>ro</span></h1>
+      <p>Build. Attack. Conquer.</p>
+      <input type="text" id="login-username" placeholder="Username" maxlength="20" autocomplete="username">
+      <input type="password" id="login-password" placeholder="Password" maxlength="64" autocomplete="current-password">
+      <div class="btn-group">
+        <button id="login-btn" class="btn btn-primary">Login</button>
+        <button id="register-btn" class="btn btn-secondary">Register</button>
+      </div>
+      <div id="login-error" class="login-error"></div>
+    </div>
+  </div>
+
+  <!-- ===== GAME CONTAINER ===== -->
+  <div id="game-container" class="hidden">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- VILLAGE SCREEN OVERLAY -->
+    <div id="village-screen" class="hidden">
+
+      <!-- Top HUD -->
+      <div class="top-hud">
+        <div class="resource-bar">
+          <div class="resource-item">
+            <span class="resource-icon icon-gold"></span>
+            <span id="gold-display">0</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-icon icon-elixir"></span>
+            <span id="elixir-display">0</span>
+          </div>
+          <div class="resource-item">
+            <span class="resource-icon icon-trophy"></span>
+            <span id="trophy-display">0</span>
+          </div>
+        </div>
+        <div>
+          <span id="username-display" class="username-display"></span>
+          <div id="troop-counts" class="troop-counts"></div>
+        </div>
+      </div>
+
+      <!-- Building Info Panel -->
+      <div id="building-info" class="building-info hidden">
+        <div id="building-info-content"></div>
+      </div>
+
+      <!-- Bottom Action Bar -->
+      <div class="bottom-bar">
+        <button id="build-btn" class="action-btn btn-build">Build</button>
+        <button id="troop-btn" class="action-btn btn-troops">Troops</button>
+        <button id="attack-btn" class="action-btn btn-attack">Attack!</button>
+        <button id="cancel-build-btn" class="action-btn btn-cancel hidden">Cancel</button>
+      </div>
+
+      <!-- Build Menu -->
+      <div id="build-options" class="menu-dropdown hidden"></div>
+
+      <!-- Troop Training Menu -->
+      <div id="troop-options" class="menu-dropdown hidden"></div>
+
+    </div>
+
+    <!-- BATTLE SCREEN OVERLAY -->
+    <div id="battle-screen" class="hidden">
+      <div id="battle-timer" class="battle-timer"></div>
+      <div id="battle-troop-bar" class="battle-troop-bar"></div>
+    </div>
+
+    <!-- BATTLE RESULT SCREEN -->
+    <div id="battle-result-screen" class="hidden">
+      <div class="result-box">
+        <h2>Battle Complete!</h2>
+        <div id="result-stars" class="result-stars">☆☆☆</div>
+        <p id="result-destruction" class="result-detail"></p>
+        <p id="result-loot" class="result-detail"></p>
+        <p id="result-trophies" class="result-detail"></p>
+        <button id="result-back-btn" class="btn btn-primary">Return to Village</button>
+      </div>
+    </div>
+
+    <!-- Notifications -->
+    <div id="notification-area" class="notification-area"></div>
+  </div>
+
+  <!-- ===== SCRIPTS ===== -->
+  <!-- Socket.io client (served by server) -->
+  <script src="/socket.io/socket.io.js"></script>
+
+  <!-- Game modules (load order matters) -->
+  <script src="js/buildingTypes.js"></script>
+  <script src="js/troopTypes.js"></script>
+  <script src="js/spriteRenderer.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/gridSystem.js"></script>
+  <script src="js/resourceManager.js"></script>
+  <script src="js/pathfinding.js"></script>
+  <script src="js/troopAI.js"></script>
+  <script src="js/entityManager.js"></script>
+  <script src="js/combatSystem.js"></script>
+  <script src="js/network.js"></script>
+  <script src="js/uiSystem.js"></script>
+  <script src="js/gameLoop.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>

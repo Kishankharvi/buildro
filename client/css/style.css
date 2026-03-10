@@ -1,0 +1,472 @@
+/* ===== Buildro - Main Stylesheet ===== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: #1a1a2e;
+  color: #eee;
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+}
+
+.hidden { display: none !important; }
+
+/* ===== Login Screen ===== */
+#login-screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+
+.login-box {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 40px;
+  width: 360px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+}
+
+.login-box h1 {
+  font-size: 36px;
+  color: #FFD700;
+  margin-bottom: 8px;
+  text-shadow: 0 2px 10px rgba(255,215,0,0.3);
+}
+
+.login-box h1 span {
+  color: #ff6b35;
+}
+
+.login-box p {
+  color: #999;
+  margin-bottom: 24px;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+}
+
+.login-box input:focus {
+  border-color: #FFD700;
+}
+
+.login-box .btn-group {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.btn {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #FFD700, #ff8c00);
+  color: #1a1a2e;
+}
+
+.btn-secondary {
+  background: rgba(255,255,255,0.1);
+  color: #ccc;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+.login-error {
+  color: #ff4444;
+  font-size: 13px;
+  min-height: 20px;
+  margin-top: 8px;
+}
+
+/* ===== Game Canvas Container ===== */
+#game-container {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+#game-canvas:active {
+  cursor: grabbing;
+}
+
+/* ===== Top HUD ===== */
+.top-hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 100%);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.top-hud > * {
+  pointer-events: auto;
+}
+
+.resource-bar {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.resource-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0,0,0,0.5);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.resource-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.icon-gold { background: #FFD700; }
+.icon-elixir { background: #DA70D6; }
+.icon-trophy { background: #4FC3F7; }
+
+.username-display {
+  font-size: 14px;
+  color: #aaa;
+}
+
+/* ===== Bottom Action Bar ===== */
+.bottom-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 12px 16px;
+  background: linear-gradient(0deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 100%);
+  gap: 12px;
+  z-index: 10;
+}
+
+.action-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.1s;
+  position: relative;
+}
+
+.action-btn:hover {
+  transform: scale(1.05);
+}
+
+.action-btn:active {
+  transform: scale(0.98);
+}
+
+.btn-build {
+  background: linear-gradient(135deg, #4CAF50, #2E7D32);
+  color: #fff;
+}
+
+.btn-troops {
+  background: linear-gradient(135deg, #9C27B0, #6A1B9A);
+  color: #fff;
+}
+
+.btn-attack {
+  background: linear-gradient(135deg, #F44336, #C62828);
+  color: #fff;
+  font-size: 16px;
+  padding: 12px 30px;
+}
+
+.btn-cancel {
+  background: linear-gradient(135deg, #757575, #424242);
+  color: #fff;
+}
+
+/* ===== Build Menu Dropdown ===== */
+.menu-dropdown {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(20, 20, 40, 0.95);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 400px;
+  z-index: 20;
+  backdrop-filter: blur(10px);
+}
+
+.build-option-btn, .troop-option-btn {
+  width: 110px;
+  padding: 10px 8px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  background: rgba(255,255,255,0.05);
+  color: #eee;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.2s;
+}
+
+.build-option-btn:hover, .troop-option-btn:hover {
+  background: rgba(255,255,255,0.15);
+  border-color: #FFD700;
+}
+
+.build-option-btn strong, .troop-option-btn strong {
+  color: #FFD700;
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* ===== Building Info Panel ===== */
+.building-info {
+  position: absolute;
+  top: 60px;
+  right: 16px;
+  background: rgba(20, 20, 40, 0.95);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 16px;
+  min-width: 220px;
+  z-index: 15;
+  backdrop-filter: blur(10px);
+}
+
+.building-info h3 {
+  color: #FFD700;
+  margin-bottom: 8px;
+}
+
+.building-info p {
+  font-size: 13px;
+  color: #ccc;
+  margin-bottom: 6px;
+}
+
+.building-info .action-btn {
+  margin-top: 8px;
+  width: 100%;
+  background: linear-gradient(135deg, #FF9800, #F57C00);
+  color: #fff;
+}
+
+/* ===== Troop Counts ===== */
+.troop-counts {
+  display: flex;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.troop-count {
+  font-size: 12px;
+  color: #aaa;
+  background: rgba(255,255,255,0.05);
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+/* ===== Battle Screen ===== */
+#battle-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.battle-troop-bar {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  pointer-events: auto;
+  z-index: 20;
+}
+
+.battle-troop-btn {
+  width: 80px;
+  height: 60px;
+  border: 2px solid rgba(255,255,255,0.2);
+  border-radius: 10px;
+  background: rgba(20, 20, 40, 0.9);
+  color: #fff;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: border-color 0.2s, transform 0.1s;
+}
+
+.battle-troop-btn.selected {
+  border-color: #FFD700;
+  background: rgba(255, 215, 0, 0.15);
+  transform: scale(1.1);
+}
+
+.battle-troop-btn:hover {
+  border-color: #FFA000;
+}
+
+/* ===== Battle Result Screen ===== */
+#battle-result-screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.8);
+  z-index: 50;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.result-box {
+  background: rgba(20, 20, 50, 0.95);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 40px;
+  text-align: center;
+  min-width: 320px;
+  backdrop-filter: blur(10px);
+}
+
+.result-box h2 {
+  color: #FFD700;
+  font-size: 24px;
+  margin-bottom: 16px;
+}
+
+.result-stars {
+  font-size: 48px;
+  color: #FFD700;
+  text-shadow: 0 0 20px rgba(255,215,0,0.5);
+  margin-bottom: 16px;
+}
+
+.result-detail {
+  font-size: 16px;
+  color: #ccc;
+  margin-bottom: 8px;
+}
+
+.result-box .btn {
+  margin-top: 20px;
+  min-width: 200px;
+}
+
+/* ===== Notifications ===== */
+.notification-area {
+  position: absolute;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.notification {
+  background: rgba(20, 20, 40, 0.95);
+  color: #FFD700;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  border: 1px solid rgba(255,215,0,0.3);
+  animation: slideIn 0.3s ease-out;
+}
+
+.notification.fade-out {
+  animation: fadeOut 0.5s ease-out;
+  opacity: 0;
+}
+
+@keyframes slideIn {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; transform: translateY(-10px); }
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 3px; }
