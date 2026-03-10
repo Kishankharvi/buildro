@@ -1,4 +1,4 @@
-# Buildro — Clash of Clans Style Strategy Game
+﻿# Buildro — Clash of Clans Style Strategy Game
 
 A browser-based, real-time base-building strategy game built entirely with native web technologies. No game engines.
 
@@ -306,5 +306,3 @@ JWT_SECRET=your-secret-key-here
 - **Web Workers**: Offload pathfinding to background thread
 - **Asset Bundling**: Sprite atlases, code minification, lazy loading
 - **Service Worker**: Offline caching for repeat visits
-#   b u i l d r o  
- 
